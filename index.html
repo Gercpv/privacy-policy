@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Политика конфиденциальности приложения Турник PRO">
+  <title>Политика конфиденциальности — Турник PRO</title>
+
+  <style>
+    /* ── Reset ────────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Tokens ───────────────────────────────────────────────────────────── */
+    :root {
+      --bg:        #111214;
+      --surface:   #1c1e22;
+      --surface2:  #252830;
+      --border:    #2e3138;
+      --accent:    #ff6b2c;
+      --accent-dim:#ff8c55;
+      --accent-glow: rgba(255,107,44,.12);
+      --text:      #ffffff;
+      --text-sec:  #8a8f9e;
+      --text-muted:#4a4f5c;
+      --radius:    16px;
+      --radius-sm: 10px;
+    }
+
+    /* ── Base ─────────────────────────────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ───────────────────────────────────────────────────────────── */
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── Header / Hero ────────────────────────────────────────────────────── */
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      display: block;
+      width: 24px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      font-size: 14px;
+      color: var(--text-sec);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ── Table of contents ────────────────────────────────────────────────── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+
+    .toc-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      margin-bottom: 14px;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 6px 32px;
+    }
+
+    .toc li {
+      counter-increment: toc;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .toc li::before {
+      content: counter(toc, decimal-leading-zero);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .toc a {
+      color: var(--text-sec);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .18s;
+    }
+
+    .toc a:hover { color: var(--text); }
+
+    /* ── Sections ─────────────────────────────────────────────────────────── */
+    .section {
+      margin-bottom: 48px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      border: 1.5px solid rgba(255,107,44,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .section p,
+    .section li {
+      font-size: 15px;
+      color: var(--text-sec);
+      line-height: 1.7;
+    }
+
+    .section p + p { margin-top: 14px; }
+
+    .section ul,
+    .section ol {
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .section ul li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* ── Card (highlight box) ─────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 20px;
+    }
+
+    .card-accent {
+      border-color: rgba(255,107,44,.3);
+      background: var(--accent-glow);
+    }
+
+    .card-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .card li {
+      font-size: 14px;
+    }
+
+    /* ── Status badge ─────────────────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(50,215,75,.1);
+      border: 1px solid rgba(50,215,75,.25);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #32d74b;
+      margin-bottom: 14px;
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #32d74b;
+    }
+
+    .badge-warn {
+      background: rgba(255,107,44,.1);
+      border-color: rgba(255,107,44,.25);
+      color: var(--accent);
+    }
+
+    .badge-warn::before { background: var(--accent); }
+
+    /* ── External link ────────────────────────────────────────────────────── */
+    a.ext {
+      color: var(--accent-dim);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,140,85,.35);
+      transition: color .18s, border-color .18s;
+      word-break: break-all;
+    }
+
+    a.ext:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ── Divider ──────────────────────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── Contact block ────────────────────────────────────────────────────── */
+    .contact {
+      background: var(--surface);
+      border: 1.5px solid rgba(255,107,44,.3);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-glow);
+      border: 1px solid rgba(255,107,44,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+    }
+
+    .contact-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sec);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .contact-val {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── Footer ───────────────────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 40px 0 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: var(--text-sec);
+    }
+
+    /* ── Responsive ───────────────────────────────────────────────────────── */
+    @media (max-width: 560px) {
+      .hero { padding: 40px 0 36px; }
+      .hero h1 { font-size: 26px; }
+      .toc { padding: 18px 20px; }
+      .toc ol { grid-template-columns: 1fr; }
+      .contact { padding: 20px; }
+      .section h2 { font-size: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ── Hero ────────────────────────────────────────────────────────────── -->
+    <header class="hero">
+      <div class="hero-eyebrow">Турник PRO</div>
+      <h1>Политика<br><span>конфиденциальности</span></h1>
+      <div class="hero-meta">
+        <span>Дата вступления в силу: <strong>18 июня 2025 г.</strong></span>
+        <span>Последнее обновление: <strong>18 июня 2025 г.</strong></span>
+      </div>
+    </header>
+
+    <!-- ── TOC ──────────────────────────────────────────────────────────────── -->
+    <nav class="toc" aria-label="Содержание">
+      <div class="toc-label">Содержание</div>
+      <ol>
+        <li><a href="#s1">Общая информация</a></li>
+        <li><a href="#s2">Локальная работа</a></li>
+        <li><a href="#s3">Данные, не собираемые нами</a></li>
+        <li><a href="#s4">Реклама и AdMob</a></li>
+        <li><a href="#s5">Cookie и идентификаторы</a></li>
+        <li><a href="#s6">Персонализированная реклама</a></li>
+        <li><a href="#s7">Политика Google</a></li>
+        <li><a href="#s8">Права пользователя</a></li>
+        <li><a href="#s9">Дети</a></li>
+        <li><a href="#s10">Изменения политики</a></li>
+        <li><a href="#s11">Контакты</a></li>
+      </ol>
+    </nav>
+
+    <!-- ── Section 1 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s1">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2>Общая информация</h2>
+      </div>
+      <p>
+        Настоящая Политика конфиденциальности описывает, как приложение
+        <strong>Турник PRO</strong> («Приложение», «мы», «нас») обращается
+        с данными пользователей. Разработчик приложения — <strong>Павел Герцев</strong>.
+      </p>
+      <p>
+        Используя приложение, вы соглашаетесь с условиями данной Политики.
+        Если вы не согласны с какими-либо положениями, пожалуйста, прекратите
+        использование Приложения.
+      </p>
+    </section>
+
+    <!-- ── Section 2 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s2">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2>Локальная работа приложения</h2>
+      </div>
+      <div class="badge">Данные не покидают устройство</div>
+      <p>
+        Турник PRO работает полностью на вашем устройстве. Все данные тренировок,
+        настройки и пользовательские программы хранятся исключительно локально
+        с помощью стандартных механизмов хранилища ОС (SharedPreferences).
+      </p>
+      <p>
+        На текущий момент Приложение <strong>не передаёт никаких данных</strong>
+        на серверы разработчика и не использует облачные сервисы.
+      </p>
+      <div class="card">
+        <div class="card-label">Что хранится локально</div>
+        <ul>
+          <li>Настройки приложения (время отдыха, яркость экрана)</li>
+          <li>Пользовательские программы тренировок</li>
+          <li>Параметры интерфейса</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Section 3 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s3">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2>Данные, которые мы не собираем</h2>
+      </div>
+      <p>
+        Приложение не требует регистрации и не запрашивает доступ к личным
+        данным. Мы не собираем и не обрабатываем следующее:
+      </p>
+      <ul>
+        <li>Имя, фамилию, email или номер телефона</li>
+        <li>Данные об аккаунтах в социальных сетях</li>
+        <li>Геолокацию и GPS-данные</li>
+        <li>Биометрические показатели (пульс, шаги и пр.)</li>
+        <li>Контакты, фотографии, файлы устройства</li>
+        <li>Историю браузера и поисковые запросы</li>
+      </ul>
+    </section>
+
+    <!-- ── Section 4 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s4">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2>Реклама и Google AdMob</h2>
+      </div>
+      <div class="badge badge-warn">Планируется в будущем</div>
+      <p>
+        В настоящее время Приложение не содержит рекламы. В будущих версиях
+        мы можем интегрировать рекламную платформу <strong>Google AdMob</strong>
+        для монетизации Приложения.
+      </p>
+      <p>
+        При включении рекламы Google AdMob может автоматически собирать
+        следующие категории данных:
+      </p>
+      <div class="card">
+        <div class="card-label">Данные, собираемые AdMob</div>
+        <ul>
+          <li><strong>Идентификатор рекламодателя (IDFA / GAID)</strong> — уникальный анонимный ID вашего устройства для показа рекламы</li>
+          <li><strong>IP-адрес</strong> — используется для определения приблизительного географического региона</li>
+          <li><strong>Данные о взаимодействии с рекламой</strong> — клики, показы, время просмотра</li>
+          <li><strong>Информация об устройстве</strong> — модель, версия ОС, язык системы, разрешение экрана</li>
+          <li><strong>Диагностические данные</strong> — сбои и производительность приложения</li>
+          <li><strong>Данные для предотвращения мошенничества</strong> — технические параметры для защиты рекламной экосистемы</li>
+        </ul>
+      </div>
+      <p style="margin-top: 16px;">
+        Все перечисленные данные собираются и обрабатываются <strong>Google LLC</strong>
+        в соответствии с их собственной политикой конфиденциальности.
+        Разработчик приложения не имеет прямого доступа к этим данным
+        за исключением агрегированной статистики (количество показов, приблизительный доход).
+      </p>
+    </section>
+
+    <!-- ── Section 5 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s5">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <h2>Cookie и идентификаторы устройств</h2>
+      </div>
+      <p>
+        Само Приложение не использует файлы cookie. Однако при подключении
+        рекламных сетей (Google AdMob) могут применяться следующие технологии
+        отслеживания:
+      </p>
+      <ul>
+        <li>
+          <strong>Advertising ID (GAID на Android, IDFA на iOS)</strong> —
+          сбрасываемый рекламный идентификатор устройства. Вы можете
+          сбросить его или полностью отключить в настройках устройства
+        </li>
+        <li>
+          <strong>Файлы cookie</strong> — могут использоваться в WebView-компонентах
+          при показе рекламы
+        </li>
+        <li>
+          <strong>Локальное хранилище</strong> — технические данные для
+          корректной работы рекламного SDK
+        </li>
+      </ul>
+      <div class="card card-accent" style="margin-top: 20px;">
+        <div class="card-label">Управление идентификатором рекламодателя</div>
+        <ul>
+          <li><strong>Android:</strong> Настройки → Google → Реклама → Сбросить идентификатор рекламодателя</li>
+          <li><strong>iOS 14+:</strong> Настройки → Конфиденциальность → Отслеживание → отключить для Турник PRO</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Section 6 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s6">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <h2>Персонализированная реклама</h2>
+      </div>
+      <p>
+        При включении рекламы Приложение может показывать
+        <strong>персонализированные рекламные объявления</strong>,
+        подобранные Google на основе ваших интересов, истории использования
+        приложений и других факторов, определяемых Google в соответствии
+        с их политикой.
+      </p>
+      <p>
+        Вы вправе отказаться от персонализированной рекламы. После отказа
+        реклама по-прежнему будет показываться, но без учёта ваших интересов
+        (контекстная реклама).
+      </p>
+      <div class="card">
+        <div class="card-label">Как отказаться от персонализированной рекламы</div>
+        <ul>
+          <li>
+            <strong>Android:</strong> Настройки → Google → Реклама →
+            «Отключить персонализацию рекламы»
+          </li>
+          <li>
+            <strong>iOS:</strong> Настройки → Конфиденциальность →
+            Apple Advertising → отключить «Персонализированные объявления»
+          </li>
+          <li>
+            <strong>Через Google:</strong>
+            <a class="ext" href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Section 7 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s7">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <h2>Ссылки на политику Google</h2>
+      </div>
+      <p>
+        Поскольку Приложение планирует использование сервисов Google,
+        рекомендуем ознакомиться со следующими документами:
+      </p>
+      <div class="card">
+        <ul>
+          <li>
+            Политика конфиденциальности Google:<br>
+            <a class="ext" href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>
+          </li>
+          <li>
+            Условия использования Google:<br>
+            <a class="ext" href="https://policies.google.com/terms" target="_blank" rel="noopener">policies.google.com/terms</a>
+          </li>
+          <li>
+            Политика Google AdMob и AdSense:<br>
+            <a class="ext" href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">support.google.com/admob/answer/6128543</a>
+          </li>
+          <li>
+            Настройки рекламы Google:<br>
+            <a class="ext" href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>
+          </li>
+          <li>
+            Политика использования рекламного идентификатора Google:<br>
+            <a class="ext" href="https://support.google.com/googleplay/android-developer/answer/6048248" target="_blank" rel="noopener">support.google.com/googleplay/android-developer/answer/6048248</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Section 8 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s8">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <h2>Права пользователя</h2>
+      </div>
+      <p>
+        Вне зависимости от вашего местонахождения вы имеете следующие права
+        в отношении своих данных:
+      </p>
+      <ul>
+        <li>
+          <strong>Право на доступ</strong> — вы можете запросить информацию
+          о том, какие данные о вас хранятся
+        </li>
+        <li>
+          <strong>Право на удаление</strong> — вы можете запросить удаление
+          ваших данных. Удаление Приложения автоматически удаляет все
+          локально хранимые данные
+        </li>
+        <li>
+          <strong>Право на отказ</strong> — вы можете отказаться
+          от персонализированной рекламы через настройки устройства
+        </li>
+        <li>
+          <strong>Право на ограничение обработки</strong> — вы можете
+          ограничить сбор рекламных данных через настройки конфиденциальности ОС
+        </li>
+        <li>
+          <strong>Право на переносимость</strong> — данные тренировок
+          хранятся локально и доступны вам напрямую
+        </li>
+      </ul>
+      <p style="margin-top: 16px;">
+        Пользователи из ЕС имеют дополнительные права согласно
+        <strong>GDPR (General Data Protection Regulation)</strong>.
+        Пользователи из Калифорнии — согласно <strong>CCPA</strong>.
+        Для реализации прав свяжитесь с нами по контактам в разделе 11.
+      </p>
+    </section>
+
+    <!-- ── Section 9 ─────────────────────────────────────────────────────────── -->
+    <section class="section" id="s9">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <h2>Дети</h2>
+      </div>
+      <p>
+        Приложение не предназначено для детей младше 13 лет и не направлено
+        на целенаправленный сбор данных несовершеннолетних. Если вам стало
+        известно, что ребёнок предоставил нам личные данные, пожалуйста,
+        свяжитесь с нами — мы примем меры по их удалению.
+      </p>
+    </section>
+
+    <!-- ── Section 10 ────────────────────────────────────────────────────────── -->
+    <section class="section" id="s10">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h2>Изменения политики</h2>
+      </div>
+      <p>
+        Мы можем обновлять данную Политику конфиденциальности по мере
+        развития Приложения. Об изменениях мы уведомляем пользователей
+        путём обновления даты в заголовке документа и, при существенных
+        изменениях, через уведомление внутри Приложения.
+      </p>
+      <p>
+        Продолжение использования Приложения после обновления Политики
+        означает ваше согласие с новой редакцией.
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── Section 11 ────────────────────────────────────────────────────────── -->
+    <section class="section" id="s11">
+      <div class="section-header">
+        <div class="section-num">11</div>
+        <h2>Контакты разработчика</h2>
+      </div>
+      <p style="margin-bottom: 20px;">
+        По любым вопросам, связанным с конфиденциальностью, или для реализации
+        ваших прав обращайтесь к разработчику:
+      </p>
+
+      <div class="contact">
+        <div class="contact-row">
+          <div class="contact-icon">
+            <!-- Person icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">Разработчик</div>
+            <div class="contact-val">Павел Герцев</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon">
+            <!-- Email icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">
+              <a class="ext" href="mailto:azycenkop@gmail.com">azycenkop@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon">
+            <!-- App icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 2H7C5.9 2 5 2.9 5 4v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 18c-.83 0-1.5-.67-1.5-1.5S11.17 17 12 17s1.5.67 1.5 1.5S12.83 20 12 20zm5-4H7V4h10v12z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">Приложение</div>
+            <div class="contact-val">Турник PRO</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Footer ────────────────────────────────────────────────────────────── -->
+    <footer>
+      <p>
+        © 2025 <strong>Турник PRO</strong> · Разработчик: <strong>Павел Герцев</strong>
+      </p>
+      <p style="margin-top: 6px;">
+        Дата последнего обновления: 18 июня 2025 г.
+      </p>
+    </footer>
+
+  </div><!-- /page -->
+</body>
+</html>
